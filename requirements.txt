@@ -1,0 +1,26 @@
+# ── Core (CPU-first for local dev) ───────────────────────────────────────────
+sentence-transformers==2.7.0
+faiss-cpu==1.8.0          # SCHOOL: swap to faiss-gpu==1.8.0
+torch==2.3.0              # SCHOOL: pip install torch==2.3.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+numpy==1.26.4
+tqdm==4.66.4
+requests==2.32.3          # Ollama REST API
+
+# ── RAG evaluation (Deliverable 4.3) ─────────────────────────────────────────
+rouge-score==0.1.2
+bert-score==0.3.13        # optional: only needed if running --with-bertscore
+
+# ── Graphs (Deliverable 5) ────────────────────────────────────────────────────
+matplotlib==3.9.0
+seaborn==0.13.2
+
+# ── School: LLaMA fine-tuning (uncomment when on P40/P41) ────────────────────
+# transformers==4.41.0
+# peft==0.11.1
+# bitsandbytes==0.43.1
+# accelerate==0.30.0
+# datasets==2.19.1
+
+# ── Optional UI (Deliverable 8) ──────────────────────────────────────────────
+# streamlit==1.35.0
+# gradio==4.31.0

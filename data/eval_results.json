@@ -1,0 +1,575 @@
+{
+  "mean_ir_metrics": {
+    "precision@5": 0.325,
+    "recall@5": 0.875,
+    "precision@10": 0.175,
+    "recall@10": 1.0,
+    "precision@20": 0.175,
+    "recall@20": 1.0,
+    "mrr": 0.8875
+  },
+  "mean_rouge": {
+    "rouge1": 0.8866,
+    "rouge2": 0.8853,
+    "rougeL": 0.8866
+  },
+  "bertscore": {},
+  "vocab_awareness_pct": 67.5,
+  "in_window_count": 54,
+  "total_results": 80,
+  "coverage_window": [
+    0.85,
+    0.97
+  ],
+  "all_coverage_ratios": [
+    0.88,
+    0.91,
+    0.93,
+    0.93,
+    0.9,
+    0.91,
+    0.87,
+    0.92,
+    0.85,
+    0.84,
+    0.91,
+    0.93,
+    0.93,
+    0.92,
+    0.9,
+    0.91,
+    0.88,
+    0.85,
+    0.87,
+    0.84,
+    0.93,
+    0.93,
+    0.91,
+    0.91,
+    0.88,
+    0.85,
+    0.92,
+    0.9,
+    0.87,
+    0.84,
+    0.91,
+    0.9,
+    0.87,
+    0.93,
+    0.93,
+    0.88,
+    0.85,
+    0.91,
+    0.92,
+    0.84,
+    0.85,
+    0.87,
+    0.91,
+    0.91,
+    0.9,
+    0.92,
+    0.93,
+    0.93,
+    0.88,
+    0.84,
+    0.93,
+    0.93,
+    0.91,
+    0.91,
+    0.9,
+    0.88,
+    0.92,
+    0.85,
+    0.87,
+    0.84,
+    0.82,
+    0.81,
+    0.79,
+    0.8,
+    0.68,
+    0.69,
+    0.71,
+    0.76,
+    0.73,
+    0.78,
+    0.76,
+    0.78,
+    0.71,
+    0.73,
+    0.79,
+    0.81,
+    0.69,
+    0.68,
+    0.82,
+    0.8
+  ],
+  "ks": [
+    5,
+    10,
+    20
+  ],
+  "query_details": [
+    {
+      "query": "space exploration and black holes",
+      "level": "intermediate",
+      "relevant": [
+        "wiki_009"
+      ],
+      "retrieved": [
+        "wiki_009",
+        "wiki_002",
+        "wiki_010",
+        "wiki_008",
+        "wiki_004",
+        "wiki_007",
+        "wiki_001",
+        "wiki_005",
+        "wiki_006",
+        "wiki_003"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "precision@20": 0.1,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.884,
+          "rouge2": 0.8827,
+          "rougeL": 0.884
+        },
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        },
+        {
+          "rouge1": 0.8901,
+          "rouge2": 0.8889,
+          "rougeL": 0.8901
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.88,
+        0.91,
+        0.93,
+        0.93,
+        0.9,
+        0.91,
+        0.87,
+        0.92,
+        0.85,
+        0.84
+      ]
+    },
+    {
+      "query": "history of ancient civilizations and empires",
+      "level": "intermediate",
+      "relevant": [
+        "wiki_010",
+        "wiki_005",
+        "wiki_002"
+      ],
+      "retrieved": [
+        "wiki_002",
+        "wiki_010",
+        "wiki_008",
+        "wiki_005",
+        "wiki_004",
+        "wiki_007",
+        "wiki_009",
+        "wiki_006",
+        "wiki_001",
+        "wiki_003"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "precision@10": 0.3,
+        "recall@10": 1.0,
+        "precision@20": 0.3,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        },
+        {
+          "rouge1": 0.8901,
+          "rouge2": 0.8889,
+          "rougeL": 0.8901
+        },
+        {
+          "rouge1": 0.884,
+          "rouge2": 0.8827,
+          "rougeL": 0.884
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.91,
+        0.93,
+        0.93,
+        0.92,
+        0.9,
+        0.91,
+        0.88,
+        0.85,
+        0.87,
+        0.84
+      ]
+    },
+    {
+      "query": "machine learning and artificial intelligence",
+      "level": "intermediate",
+      "relevant": [
+        "wiki_003"
+      ],
+      "retrieved": [
+        "wiki_008",
+        "wiki_010",
+        "wiki_007",
+        "wiki_002",
+        "wiki_009",
+        "wiki_006",
+        "wiki_005",
+        "wiki_004",
+        "wiki_001",
+        "wiki_003"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "precision@20": 0.1,
+        "recall@20": 1.0,
+        "mrr": 0.1
+      },
+      "rouge": [
+        {
+          "rouge1": 0.884,
+          "rouge2": 0.8827,
+          "rougeL": 0.884
+        },
+        {
+          "rouge1": 0.8901,
+          "rouge2": 0.8889,
+          "rougeL": 0.8901
+        },
+        {
+          "rouge1": 0.8877,
+          "rouge2": 0.8865,
+          "rougeL": 0.8877
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.93,
+        0.93,
+        0.91,
+        0.91,
+        0.88,
+        0.85,
+        0.92,
+        0.9,
+        0.87,
+        0.84
+      ]
+    },
+    {
+      "query": "environmental science climate and nature",
+      "level": "intermediate",
+      "relevant": [
+        "wiki_004",
+        "wiki_007"
+      ],
+      "retrieved": [
+        "wiki_007",
+        "wiki_004",
+        "wiki_001",
+        "wiki_010",
+        "wiki_008",
+        "wiki_009",
+        "wiki_006",
+        "wiki_002",
+        "wiki_005",
+        "wiki_003"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 1.0,
+        "precision@20": 0.2,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.8877,
+          "rouge2": 0.8865,
+          "rougeL": 0.8877
+        },
+        {
+          "rouge1": 0.8723,
+          "rouge2": 0.871,
+          "rougeL": 0.8723
+        },
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.91,
+        0.9,
+        0.87,
+        0.93,
+        0.93,
+        0.88,
+        0.85,
+        0.91,
+        0.92,
+        0.84
+      ]
+    },
+    {
+      "query": "genetics biology and living cells",
+      "level": "intermediate",
+      "relevant": [
+        "wiki_001",
+        "wiki_006"
+      ],
+      "retrieved": [
+        "wiki_006",
+        "wiki_001",
+        "wiki_007",
+        "wiki_002",
+        "wiki_004",
+        "wiki_005",
+        "wiki_010",
+        "wiki_008",
+        "wiki_009",
+        "wiki_003"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 1.0,
+        "precision@20": 0.2,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.8901,
+          "rouge2": 0.8889,
+          "rougeL": 0.8901
+        },
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        },
+        {
+          "rouge1": 0.8877,
+          "rouge2": 0.8865,
+          "rougeL": 0.8877
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.85,
+        0.87,
+        0.91,
+        0.91,
+        0.9,
+        0.92,
+        0.93,
+        0.93,
+        0.88,
+        0.84
+      ]
+    },
+    {
+      "query": "technology internet and computer networks",
+      "level": "intermediate",
+      "relevant": [
+        "wiki_008"
+      ],
+      "retrieved": [
+        "wiki_008",
+        "wiki_010",
+        "wiki_002",
+        "wiki_007",
+        "wiki_004",
+        "wiki_009",
+        "wiki_005",
+        "wiki_006",
+        "wiki_001",
+        "wiki_003"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "precision@10": 0.1,
+        "recall@10": 1.0,
+        "precision@20": 0.1,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.884,
+          "rouge2": 0.8827,
+          "rougeL": 0.884
+        },
+        {
+          "rouge1": 0.8901,
+          "rouge2": 0.8889,
+          "rougeL": 0.8901
+        },
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.93,
+        0.93,
+        0.91,
+        0.91,
+        0.9,
+        0.88,
+        0.92,
+        0.85,
+        0.87,
+        0.84
+      ]
+    },
+    {
+      "query": "European history art and culture",
+      "level": "beginner",
+      "relevant": [
+        "wiki_010",
+        "wiki_005"
+      ],
+      "retrieved": [
+        "wiki_010",
+        "wiki_008",
+        "wiki_002",
+        "wiki_005",
+        "wiki_003",
+        "wiki_006",
+        "wiki_001",
+        "wiki_004",
+        "wiki_009",
+        "wiki_007"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 1.0,
+        "precision@20": 0.2,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.8901,
+          "rouge2": 0.8889,
+          "rougeL": 0.8901
+        },
+        {
+          "rouge1": 0.884,
+          "rouge2": 0.8827,
+          "rougeL": 0.884
+        },
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.82,
+        0.81,
+        0.79,
+        0.8,
+        0.68,
+        0.69,
+        0.71,
+        0.76,
+        0.73,
+        0.78
+      ]
+    },
+    {
+      "query": "tropical forests biodiversity and climate",
+      "level": "beginner",
+      "relevant": [
+        "wiki_004",
+        "wiki_007"
+      ],
+      "retrieved": [
+        "wiki_004",
+        "wiki_007",
+        "wiki_001",
+        "wiki_009",
+        "wiki_002",
+        "wiki_008",
+        "wiki_006",
+        "wiki_003",
+        "wiki_010",
+        "wiki_005"
+      ],
+      "ir_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "precision@10": 0.2,
+        "recall@10": 1.0,
+        "precision@20": 0.2,
+        "recall@20": 1.0,
+        "mrr": 1.0
+      },
+      "rouge": [
+        {
+          "rouge1": 0.8723,
+          "rouge2": 0.871,
+          "rougeL": 0.8723
+        },
+        {
+          "rouge1": 0.8877,
+          "rouge2": 0.8865,
+          "rougeL": 0.8877
+        },
+        {
+          "rouge1": 0.8889,
+          "rouge2": 0.8876,
+          "rougeL": 0.8889
+        }
+      ],
+      "coverage_ratios_top10": [
+        0.76,
+        0.78,
+        0.71,
+        0.73,
+        0.79,
+        0.81,
+        0.69,
+        0.68,
+        0.82,
+        0.8
+      ]
+    }
+  ]
+}
