@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.embeddings.embedder import ArticleEmbedder
 from src.embeddings.vector_store import FAISSVectorStore
-from src.rag.pipeline import OllamaGenerator, RAGOutput, RAGPipeline, TemplateGenerator
+from src.rag.pipeline import LLaMAGenerator, OllamaGenerator, RAGOutput, RAGPipeline, TemplateGenerator
 from src.rag.reranker import VocabAwareReranker
 from src.rag.retriever import TwoStageRetriever
 from src.rag.student_profile import StudentProfile
@@ -56,12 +56,16 @@ def main() -> None:
     p.add_argument("--top-k",      type=int, default=3)
     p.add_argument("--top-broad",  type=int, default=50)
     p.add_argument("--device",     default="cpu")       # SCHOOL: "cuda"
-    p.add_argument("--generator",  choices=["ollama", "template"], default="ollama")
+    p.add_argument("--generator",  choices=["ollama", "template", "llama"], default="ollama")
     p.add_argument("--no-cross-encoder", action="store_true")
     p.add_argument("--simulate-growth",  action="store_true",
                    help="Mark top result as read and re-query to show vocab growth effect")
     p.add_argument("--ollama-model", default="llama3.1:8b")
     p.add_argument("--ollama-url",   default="http://localhost:11434")
+    p.add_argument("--llama-repo",   default="bartowski/Llama-3.2-3B-Instruct-GGUF",
+                   help="HuggingFace repo ID for the GGUF model")
+    p.add_argument("--llama-filename", default="Llama-3.2-3B-Instruct-IQ3_M.gguf",
+                   help="GGUF filename inside the repo")
     args = p.parse_args()
 
     # -- Load index ------------------------------------------------------------
@@ -86,13 +90,13 @@ def main() -> None:
     # -- Generator ------------------------------------------------------------
     if args.generator == "ollama":
         generator = OllamaGenerator(model=args.ollama_model, base_url=args.ollama_url)
+    elif args.generator == "llama":
+        generator = LLaMAGenerator(
+            repo_id=args.llama_repo,
+            filename=args.llama_filename,
+        )
     else:
         generator = TemplateGenerator()
-
-    # SCHOOL: swap to LLaMAGenerator once the fine-tuned adapter is ready:
-    # from src.rag.pipeline import LLaMAGenerator
-    # generator = LLaMAGenerator(base_model="meta-llama/Meta-Llama-3.1-8B",
-    #                            adapter_path="checkpoints/best_adapter")
 
     pipeline = RAGPipeline(retriever, generator)
     profile  = StudentProfile(base_level=args.level)

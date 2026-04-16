@@ -180,76 +180,123 @@ class TemplateGenerator:
         )
 
 
-# ── SCHOOL: LLaMA fine-tuned generator stub ──────────────────────────────────
-# Uncomment and complete once the LoRA adapter from step 4 is ready.
-#
-# class LLaMAGenerator:
-#     """
-#     Loads the fine-tuned QLoRA adapter on top of the base LLaMA model.
-#     Uses HuggingFace device_map="auto" with explicit max_memory to handle
-#     the asymmetric P40 + P41 GPU setup.
-#     """
-#     def __init__(
-#         self,
-#         base_model: str = "meta-llama/Meta-Llama-3.1-8B",
-#         adapter_path: str = "checkpoints/best_adapter",
-#         device_map: str = "auto",
-#         # Asymmetric budget: leave 2 GB headroom on each GPU for activations
-#         max_memory: dict = {0: "22GiB", 1: "22GiB", "cpu": "30GiB"},
-#     ):
-#         import torch
-#         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-#         from peft import PeftModel
-#
-#         bnb_config = BitsAndBytesConfig(
-#             load_in_4bit=True,
-#             bnb_4bit_quant_type="nf4",
-#             bnb_4bit_compute_dtype=torch.bfloat16,
-#         )
-#         self.tokenizer = AutoTokenizer.from_pretrained(base_model)
-#         base = AutoModelForCausalLM.from_pretrained(
-#             base_model,
-#             quantization_config=bnb_config,
-#             device_map=device_map,
-#             max_memory=max_memory,
-#         )
-#         self.model = PeftModel.from_pretrained(base, adapter_path)
-#         self.model.eval()
-#
-#     def generate(
-#         self,
-#         query: str,
-#         context_chunks: List[ArticleChunk],
-#         new_words: List[str],
-#         vocab_level: str,
-#     ) -> RAGOutput:
-#         import torch
-#         top = context_chunks[0]
-#         prompt = OllamaGenerator._build_prompt(
-#             self, query, context_chunks, new_words, vocab_level
-#         )
-#         inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
-#         with torch.no_grad():
-#             out = self.model.generate(
-#                 **inputs,
-#                 max_new_tokens=512,
-#                 temperature=0.3,
-#                 do_sample=True,
-#             )
-#         raw = self.tokenizer.decode(out[0], skip_special_tokens=True)
-#         # Reuse Ollama's JSON extraction logic
-#         start = raw.find("{")
-#         end   = raw.rfind("}") + 1
-#         parsed = json.loads(raw[start:end])
-#         return RAGOutput(
-#             title=top.title,
-#             summary=parsed.get("summary", ""),
-#             new_vocab=parsed.get("new_vocab", []),
-#             difficulty_rating=float(parsed.get("difficulty_rating", 3.0)),
-#             rationale=parsed.get("rationale", ""),
-#             coverage_ratio=top.coverage_ratio.get(vocab_level, 0.0),
-#             source_chunk_ids=[c.chunk_id for c in context_chunks],
-#         )
+# ── SCHOOL: LLaMA generator via llama-cpp-python ─────────────────────────────
+
+class LLaMAGenerator:
+    """
+    Runs inference via llama-cpp-python with full GPU offload.
+
+    Sets CUDA_VISIBLE_DEVICES="0" and verifies the GPU with torch before
+    loading the model, matching the school GPU setup pattern.
+
+    Setup:
+        pip install llama-cpp-python torch
+        # The GGUF weights are downloaded automatically from HuggingFace Hub.
+
+    Usage (run_rag.py):
+        python scripts/run_rag.py --query "..." --level intermediate \\
+            --generator llama --device cuda
+    """
+
+    def __init__(
+        self,
+        repo_id: str = "bartowski/Llama-3.2-3B-Instruct-GGUF",
+        filename: str = "Llama-3.2-3B-Instruct-IQ3_M.gguf",
+        n_ctx: int = 2048,
+        n_gpu_layers: int = -1,
+    ):
+        import os
+        import torch
+        import llama_cpp
+        from llama_cpp import Llama
+
+        os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+
+        if torch.cuda.is_available():
+            print(
+                f"[LLaMAGenerator] GPU: "
+                f"{torch.cuda.get_device_name(torch.cuda.current_device())}"
+            )
+        else:
+            print("[LLaMAGenerator] Warning: CUDA not available — running on CPU")
+
+        print(
+            f"[LLaMAGenerator] GPU offload supported: "
+            f"{llama_cpp.llama_supports_gpu_offload()}"
+        )
+
+        self.llm = Llama.from_pretrained(
+            repo_id=repo_id,
+            filename=filename,
+            n_ctx=n_ctx,
+            n_gpu_layers=n_gpu_layers,
+            low_vram=False,
+        )
+
+    def _build_prompt(
+        self,
+        query: str,
+        context_chunks: List[ArticleChunk],
+        new_words: List[str],
+        vocab_level: str,
+    ) -> str:
+        passages = "\n\n".join(
+            f"[Article: {c.title}]\n{c.text[:600]}" for c in context_chunks[:3]
+        )
+        new_word_list = ", ".join(new_words[:15]) if new_words else "none"
+        return f"""You are a vocabulary-aware reading recommender for language learners.
+Given a student's query and retrieved article passages, produce a structured JSON recommendation.
+
+Student vocabulary level: {vocab_level}
+Student query / interest: {query}
+New words this student would encounter: {new_word_list}
+
+Article passages:
+{passages}
+
+Respond ONLY with valid JSON in exactly this format (no extra text before or after):
+{{
+  "summary": "2-3 sentence summary of the article",
+  "new_vocab": [
+    {{"word": "example", "definition": "brief contextual definition"}}
+  ],
+  "difficulty_rating": 2.5,
+  "rationale": "why this article is a good next read for this student"
+}}"""
+
+    def generate(
+        self,
+        query: str,
+        context_chunks: List[ArticleChunk],
+        new_words: List[str],
+        vocab_level: str,
+    ) -> RAGOutput:
+        top = context_chunks[0]
+        prompt = self._build_prompt(query, context_chunks, new_words, vocab_level)
+
+        resp = self.llm.create_chat_completion(
+            messages=[{"role": "user", "content": prompt}]
+        )
+
+        try:
+            raw_text = resp["choices"][0]["message"]["content"].strip()
+            start = raw_text.find("{")
+            end   = raw_text.rfind("}") + 1
+            if start == -1 or end == 0:
+                raise ValueError("No JSON object found in model response")
+            parsed = json.loads(raw_text[start:end])
+            return RAGOutput(
+                title=top.title,
+                summary=parsed.get("summary", ""),
+                new_vocab=parsed.get("new_vocab", []),
+                difficulty_rating=float(parsed.get("difficulty_rating", 3.0)),
+                rationale=parsed.get("rationale", ""),
+                coverage_ratio=top.coverage_ratio.get(vocab_level, 0.0),
+                source_chunk_ids=[c.chunk_id for c in context_chunks],
+            )
+        except (json.JSONDecodeError, KeyError, ValueError) as e:
+            print(f"[LLaMAGenerator] Warning: fell back to template ({e})")
+            return TemplateGenerator().generate(query, context_chunks, new_words, vocab_level)
 
 
 # ── Pipeline orchestrator ─────────────────────────────────────────────────────
